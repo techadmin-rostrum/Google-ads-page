@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function () {
+      if (window.top === window.self) return;
+      try {
+        document.documentElement.style.visibility = "hidden";
+        window.top.location.replace(window.location.href);
+      } catch (_) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>The Making of a University Applicant | Rostrum</title>
+  <meta
+    name="description"
+    content="Where academic ambition meets purposeful strategy. Speak with a Rostrum advisor about university admissions, profile development, and a connected Grade 9 to 12 journey."
+  />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Making of a University Applicant | Rostrum" />
+  <meta
+    property="og:description"
+    content="Where academic ambition meets purposeful strategy. Speak with a Rostrum advisor about university admissions, profile development, and a connected Grade 9 to 12 journey."
+  />
+  <meta property="og:site_name" content="Rostrum" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="twitter:title" content="The Making of a University Applicant | Rostrum" />
+  <meta
+    property="twitter:description"
+    content="Where academic ambition meets purposeful strategy. Speak with a Rostrum advisor about university admissions, profile development, and a connected Grade 9 to 12 journey."
+  />
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
