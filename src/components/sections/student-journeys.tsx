@@ -77,9 +77,13 @@ export function StudentJourneys() {
                         <img src={JOURNEYS_CONTENT.ring} alt="" className="journey-avatar-ring" />
                         <img src={card.image} alt={card.imageAlt} className={card.photoClass} />
                       </div>
-                      <p className="journey-name font-satoshi">
-                        <strong>{card.name},</strong> <em>{card.school}</em>
-                      </p>
+                      <div className="journey-name font-satoshi">
+                        <strong>{card.name}</strong>
+                        <p className="journey-school">
+                          <img src={card.logo} alt="" className={card.logoClass} />
+                          <em>{card.school}</em>
+                        </p>
+                      </div>
                     </div>
                   </article>
                 )

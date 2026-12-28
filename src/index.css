@@ -280,9 +280,21 @@ body > p {
 
 #root#root .journey-name,
 #root#root .journey-name strong,
-#root#root .journey-name em {
+#root#root .journey-name em,
+#root#root .journey-school,
+#root#root .journey-school em {
   color: #132350 !important;
   font-family: var(--font-satoshi) !important;
+}
+
+#root#root .journey-name strong {
+  font-weight: 700 !important;
+}
+
+#root#root .journey-name em,
+#root#root .journey-school em {
+  font-weight: 400 !important;
+  font-style: italic !important;
 }
 
 #root#root .locations-title {
@@ -1852,14 +1864,13 @@ body > p {
   object-fit: cover;
 }
 
-.journey-photo-yashvi {
-  object-position: 52% 28%;
-}
-
-.journey-photo-saisha {
-  object-position: 50% 8%;
-  transform: scale(1.85);
-  transform-origin: 50% 12%;
+.journey-photo-yashvi,
+.journey-photo-saisha,
+.journey-photo-sirjan,
+.journey-photo-ananya,
+.journey-photo-agastya,
+.journey-photo-tanya {
+  object-position: 50% 18%;
 }
 
 .journey-name {
@@ -1873,9 +1884,55 @@ body > p {
   color: #132350;
 }
 
+.journey-name strong {
+  display: block;
+}
+
+.journey-school {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 4px 0 0;
+}
+
+.journey-school img {
+  display: block;
+  width: auto;
+  height: 18px;
+  max-width: 38px;
+  object-fit: contain;
+}
+
+.journey-logo-cambridge {
+  height: 21px;
+  max-width: 18px;
+}
+
+.journey-logo-nus,
+.journey-logo-oxford {
+  height: 23px;
+  max-width: 19px;
+}
+
+.journey-logo-kcl {
+  height: 21px;
+  max-width: 28px;
+}
+
+.journey-logo-duke {
+  height: 16px;
+  max-width: 38px;
+}
+
+.journey-logo-columbia {
+  height: 17px;
+  max-width: 20px;
+}
+
 .journey-name em {
   font-style: italic;
   font-weight: 400;
+  font-size: 10.5px;
 }
 
 @media (min-width: 768px) {
@@ -1914,9 +1971,15 @@ body > p {
     min-height: 229px;
   }
 
-  .journey-quote-saisha .journey-quote {
-    font-size: 11.5px;
+  .journey-quote-saisha .journey-quote,
+  .journey-quote-middle .journey-quote {
+    font-size: 12px;
     line-height: 1.32;
+  }
+
+  .journey-quote-middle {
+    height: auto;
+    min-height: 232px;
   }
 
   .journey-name {

@@ -441,17 +441,8 @@ export const STORIES_CONTENT = {
   ],
 } as const;
 
-const JOURNEY_QUOTE =
+const SHARED_JOURNEY_QUOTE =
   '"Their guidance strengthened my essays while keeping my voice authentic. Rostrum helped me navigate the application process with clarity and confidence. Their guidance strengthened my essays while keeping my voice authentic, ultimately helping me secure admission to my dream university."';
-
-const YASHVI = {
-  name: "Yashvi Agarwal",
-  school: "National University of Singapore",
-  quote: JOURNEY_QUOTE,
-  image: `${ASSET_PREFIX}/images/journeys/yashvi.jpg`,
-  imageAlt: "Yashvi Agarwal",
-  photoClass: "journey-photo-yashvi",
-} as const;
 
 export const JOURNEYS_CONTENT = {
   title: "Student Journeys",
@@ -471,8 +462,30 @@ export const JOURNEYS_CONTENT = {
         play: "large" as const,
         frameClass: "journey-video-niharika",
       },
-      { type: "quote" as const, ...YASHVI, size: "wide" as const },
-      { type: "quote" as const, ...YASHVI, size: "wide" as const },
+      {
+        type: "quote" as const,
+        name: "Yashvi Agarwal",
+        school: "National University of Singapore",
+        quote: SHARED_JOURNEY_QUOTE,
+        image: `${ASSET_PREFIX}/images/journeys/yashvi.png`,
+        imageAlt: "Yashvi Agarwal",
+        photoClass: "journey-photo-yashvi",
+        logo: `${ASSET_PREFIX}/images/journeys/logo-nus.png`,
+        logoClass: "journey-logo-nus",
+        size: "wide" as const,
+      },
+      {
+        type: "quote" as const,
+        name: "Sirjan Kaur Bawa",
+        school: "King’s College London",
+        quote: SHARED_JOURNEY_QUOTE,
+        image: `${ASSET_PREFIX}/images/journeys/sirjan.png`,
+        imageAlt: "Sirjan Kaur Bawa",
+        photoClass: "journey-photo-sirjan",
+        logo: `${ASSET_PREFIX}/images/journeys/logo-kcl.svg`,
+        logoClass: "journey-logo-kcl",
+        size: "wide" as const,
+      },
     ],
     [
       {
@@ -481,9 +494,11 @@ export const JOURNEYS_CONTENT = {
         school: "University of Cambridge",
         quote:
           '"Working with Rostrum definitely improved my writing, my reading and the way that I approach different topics and I think that reflected in my personal statement. I knew that I had the support, but still it was just so scary to open the offer and once I saw it, I just froze. Working with Gwyn over 3 years was such a good opportunity for me to be able to expand my thinking in a way that aligned with what the Cambridge admissions process requires. "',
-        image: `${ASSET_PREFIX}/images/journeys/saisha.jpg`,
+        image: `${ASSET_PREFIX}/images/journeys/saisha.png`,
         imageAlt: "Saisha Jain",
         photoClass: "journey-photo-saisha",
+        logo: `${ASSET_PREFIX}/images/journeys/logo-cambridge.png`,
+        logoClass: "journey-logo-cambridge",
         size: "saisha" as const,
       },
       {
@@ -495,11 +510,47 @@ export const JOURNEYS_CONTENT = {
         play: "medium" as const,
         frameClass: "journey-video-uday",
       },
-      { type: "quote" as const, ...YASHVI, size: "wide" as const },
+      {
+        type: "quote" as const,
+        name: "Ananya Arora",
+        school: "Columbia University",
+        quote:
+          "When I first started the application process, it felt quite overwhelming. There were so many decisions to make, ranging from university and course selection to other aspects of the application. Working with Rostrum made the entire process much more structured and manageable.",
+        image: `${ASSET_PREFIX}/images/journeys/ananya.png`,
+        imageAlt: "Ananya Arora",
+        photoClass: "journey-photo-ananya",
+        logo: `${ASSET_PREFIX}/images/journeys/logo-columbia.png`,
+        logoClass: "journey-logo-columbia",
+        size: "middle" as const,
+      },
     ],
     [
-      { type: "quote" as const, ...YASHVI, size: "wide" as const },
-      { type: "quote" as const, ...YASHVI, size: "wide" as const },
+      {
+        type: "quote" as const,
+        name: "Agastya Gupta",
+        school: "Duke University",
+        quote:
+          '"Rostrum pushed me to think more deeply and express myself more honestly. I’m incredibly grateful to Gwyn for the role he played in helping me reach this milestone. His guidance went far beyond the application process. He taught me how to genuinely analyze books and studies, form thoughtful and complex opinions, and communicate them with clarity and precision."',
+        image: `${ASSET_PREFIX}/images/journeys/agastya.png`,
+        imageAlt: "Agastya Gupta",
+        photoClass: "journey-photo-agastya",
+        logo: `${ASSET_PREFIX}/images/journeys/logo-duke.svg`,
+        logoClass: "journey-logo-duke",
+        size: "wide" as const,
+      },
+      {
+        type: "quote" as const,
+        name: "Tanya Dhawan",
+        school: "University of Oxford",
+        quote:
+          "Rostrum played a pivotal role in helping me navigate a highly demanding and often overwhelming application cycle. What stood out most was their ability to balance structure with genuine personalization. I would definitely recommend Rostrum to any student looking for insightful guidance and individualized mentorship.",
+        image: `${ASSET_PREFIX}/images/journeys/tanya.png`,
+        imageAlt: "Tanya Dhawan",
+        photoClass: "journey-photo-tanya",
+        logo: `${ASSET_PREFIX}/images/journeys/logo-oxford.png`,
+        logoClass: "journey-logo-oxford",
+        size: "wide" as const,
+      },
       {
         type: "video" as const,
         name: "Tamanna Yadav",
