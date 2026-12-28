@@ -1,9 +1,33 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LOCATIONS_CONTENT } from "@/constants/landing";
+import { detectOfficeFromIp, officeFromTimezone, type OfficeId } from "@/lib/office-geo";
+
+const FALLBACK_OFFICE: OfficeId = "dubai";
 
 export function Locations() {
-  const [activeId, setActiveId] = useState<(typeof LOCATIONS_CONTENT.cities)[number]["id"]>("dubai");
+  const [activeId, setActiveId] = useState<OfficeId>(() => officeFromTimezone() ?? FALLBACK_OFFICE);
+  const userPickedOffice = useRef(false);
   const city = LOCATIONS_CONTENT.cities.find((item) => item.id === activeId) ?? LOCATIONS_CONTENT.cities[1];
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 4000);
+
+    void detectOfficeFromIp(controller.signal).then((office) => {
+      if (!office || userPickedOffice.current) return;
+      setActiveId(office);
+    });
+
+    return () => {
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, []);
+
+  const selectOffice = (id: OfficeId) => {
+    userPickedOffice.current = true;
+    setActiveId(id);
+  };
   const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(city.mapQuery)}&z=15&output=embed`;
 
   return (
@@ -24,7 +48,7 @@ export function Locations() {
                 role="tab"
                 aria-selected={selected}
                 className={`locations-tab font-satoshi${selected ? " is-active" : ""}`}
-                onClick={() => setActiveId(item.id)}
+                onClick={() => selectOffice(item.id)}
               >
                 {item.label}
               </button>
@@ -84,7 +108,7 @@ export function Locations() {
               aria-label={item.label}
               aria-selected={item.id === city.id}
               className={`locations-dot${item.id === city.id ? " is-active" : ""}`}
-              onClick={() => setActiveId(item.id)}
+              onClick={() => selectOffice(item.id)}
             />
           ))}
         </div>
