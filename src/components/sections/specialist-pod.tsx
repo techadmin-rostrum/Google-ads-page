@@ -191,7 +191,7 @@ export function SpecialistPod() {
       className="bg-[#fffcf7] px-4 text-[#2a2a2a] sm:px-8 md:px-12 lg:px-20"
     >
       <div className="mx-auto w-full max-w-[1280px]">
-        <SectionHeading underlineWidth={213}>{POD_CONTENT.title}</SectionHeading>
+        <SectionHeading>{POD_CONTENT.title}</SectionHeading>
 
         <div className="mt-8 max-w-[1207px] md:mt-10">
           <p className="font-satoshi text-[18px] font-black italic leading-normal text-[#2a2a2a] md:text-[24px]">

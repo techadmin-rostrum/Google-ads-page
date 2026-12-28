@@ -38,10 +38,18 @@ function PillarCard({ card }: { card: PillarCardData }) {
           </p>
           <div className="absolute bottom-[18px] left-1/2 -translate-x-1/2 md:bottom-[24px]">
             {card.iconIncludesTile ? (
-              <img src={card.icon} alt="" className="h-[78px] w-[90px] md:h-[101px] md:w-[113px]" />
+              <img
+                src={card.icon}
+                alt=""
+                className={`h-[78px] w-[90px] md:h-[101px] md:w-[113px] ${card.iconClass}`}
+              />
             ) : (
               <div className="flex h-[68px] w-[80px] items-center justify-center rounded-[16px] bg-white shadow-[0px_2.46px_8.74px_0px_#00000040] md:h-[84px] md:w-[96px]">
-                <img src={card.icon} alt="" className="h-[44px] w-[44px] md:h-[56px] md:w-[56px]" />
+                <img
+                  src={card.icon}
+                  alt=""
+                  className={`h-[44px] w-[44px] md:h-[56px] md:w-[56px] ${card.iconClass}`}
+                />
               </div>
             )}
           </div>
@@ -99,7 +107,7 @@ export function Pillars() {
   return (
     <section id="pillars" className="bg-[#fffcf7] px-4 text-[#2a2a2a] sm:px-8 md:px-12 lg:px-20">
       <div className="mx-auto w-full max-w-[1280px]">
-        <SectionHeading underlineWidth={272}>{PILLARS_CONTENT.title}</SectionHeading>
+        <SectionHeading>{PILLARS_CONTENT.title}</SectionHeading>
 
         <div className="mt-8 flex max-w-[1204px] flex-col gap-5 font-satoshi text-[16px] font-medium leading-normal text-[#2a2a2a] md:mt-10 md:gap-6 md:text-[20px]">
           {PILLARS_CONTENT.intro.map((paragraph) => (

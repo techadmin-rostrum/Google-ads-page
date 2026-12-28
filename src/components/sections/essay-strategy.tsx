@@ -107,7 +107,7 @@ export function EssayStrategy() {
       className="essay-section scroll-mt-[120px] bg-[#fffcf7]"
     >
       <div className="essay-heading-wrap">
-        <SectionHeading underlineWidth={168}>{ESSAY_CONTENT.title}</SectionHeading>
+        <SectionHeading>{ESSAY_CONTENT.title}</SectionHeading>
         <p className="essay-intro">{ESSAY_CONTENT.intro}</p>
       </div>
 

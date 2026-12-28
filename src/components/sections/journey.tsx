@@ -52,7 +52,7 @@ export function Journey() {
       )}
     >
       <div className="mx-auto w-full max-w-[1280px]">
-        <SectionHeading underlineWidth={354}>{JOURNEY_CONTENT.title}</SectionHeading>
+        <SectionHeading underline="Grade 9 To 12">{JOURNEY_CONTENT.title}</SectionHeading>
 
         <p className="mt-8 max-w-[1204px] font-satoshi text-[16px] font-bold leading-normal text-[#2a2a2a] md:mt-10 md:text-[20px]">
           {JOURNEY_CONTENT.intro}

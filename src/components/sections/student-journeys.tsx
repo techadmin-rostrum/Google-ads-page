@@ -8,51 +8,111 @@ const PLAY_SRC = {
   small: JOURNEYS_CONTENT.playSmall,
 } as const;
 
+const PREVIEW_SECONDS = 10;
+const INSTAGRAM_HOLD_MS = 5000;
+
 type VideoCard = Extract<(typeof JOURNEYS_CONTENT.columns)[number][number], { type: "video" }>;
 
+function InstagramMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="journey-video-insta-icon">
+      <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="17.15" cy="6.85" r="1.05" fill="currentColor" />
+    </svg>
+  );
+}
+
 function JourneyVideo({ card }: { card: VideoCard }) {
-  const { ref, inView } = useInView<HTMLAnchorElement>("0px");
+  const { ref, inView } = useInView<HTMLElement>("0px");
   const videoRef = useRef<HTMLVideoElement>(null);
+  const previewDoneRef = useRef(false);
   const [playing, setPlaying] = useState(false);
+  const [showInstagram, setShowInstagram] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    if (!inView) {
+    if (!inView || showInstagram) {
       video.pause();
       return;
     }
 
     video.muted = true;
+    if (video.currentTime >= PREVIEW_SECONDS) video.currentTime = 0;
     void video.play().catch(() => setPlaying(false));
-  }, [inView]);
+  }, [inView, showInstagram]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const finishPreview = () => {
+      if (previewDoneRef.current) return;
+      previewDoneRef.current = true;
+      video.pause();
+      if (Number.isFinite(video.duration) && video.duration > 0) {
+        video.currentTime = Math.min(PREVIEW_SECONDS, video.duration);
+      }
+      setPlaying(false);
+      setShowInstagram(true);
+    };
+
+    const onTimeUpdate = () => {
+      if (video.currentTime >= PREVIEW_SECONDS) finishPreview();
+    };
+
+    video.addEventListener("timeupdate", onTimeUpdate);
+    video.addEventListener("ended", finishPreview);
+    return () => {
+      video.removeEventListener("timeupdate", onTimeUpdate);
+      video.removeEventListener("ended", finishPreview);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!showInstagram || !inView) return;
+
+    const timer = window.setTimeout(() => {
+      const video = videoRef.current;
+      previewDoneRef.current = false;
+      if (video) video.currentTime = 0;
+      setShowInstagram(false);
+    }, INSTAGRAM_HOLD_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [showInstagram, inView]);
 
   return (
-    <article className={`journey-video ${card.frameClass}`}>
-      <a
-        ref={ref}
-        className="journey-video-hit"
-        href={JOURNEYS_CONTENT.instagram}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Watch ${card.name} on Rostrum Instagram`}
-      >
-        <video
-          ref={videoRef}
-          src={card.video}
-          poster={card.image}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-        />
-        {playing ? null : (
-          <img src={PLAY_SRC[card.play]} alt="" className={`journey-play journey-play-${card.play}`} />
-        )}
-      </a>
+    <article ref={ref} className={`journey-video ${card.frameClass}`}>
+      <video
+        ref={videoRef}
+        src={card.video}
+        poster={card.image}
+        muted
+        playsInline
+        preload="metadata"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      />
+      {playing || showInstagram ? null : (
+        <img src={PLAY_SRC[card.play]} alt="" className={`journey-play journey-play-${card.play}`} />
+      )}
+      {showInstagram ? (
+        <div className="journey-video-cta">
+          <a
+            className="journey-video-insta font-satoshi"
+            href={JOURNEYS_CONTENT.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Watch ${card.name} on Rostrum Instagram`}
+          >
+            <InstagramMark />
+            Watch on Instagram
+          </a>
+        </div>
+      ) : null}
     </article>
   );
 }
@@ -75,7 +135,9 @@ export function StudentJourneys() {
                     <div className="journey-person">
                       <div className="journey-avatar">
                         <img src={JOURNEYS_CONTENT.ring} alt="" className="journey-avatar-ring" />
-                        <img src={card.image} alt={card.imageAlt} className={card.photoClass} />
+                        <span className={`journey-photo ${card.photoClass}`}>
+                          <img src={card.image} alt={card.imageAlt} />
+                        </span>
                       </div>
                       <div className="journey-name font-satoshi">
                         <strong>{card.name}</strong>

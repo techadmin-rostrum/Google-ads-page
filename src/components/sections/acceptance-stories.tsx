@@ -5,7 +5,7 @@ export function AcceptanceStories() {
   return (
     <section id="stories" className="scroll-mt-[120px] bg-[#fffdf6] px-4 sm:px-8 md:px-12 lg:px-20">
       <div className="mx-auto w-full max-w-[1280px]">
-        <SectionHeading underlineWidth={168}>{STORIES_CONTENT.title}</SectionHeading>
+        <SectionHeading underline="Acceptance Letter">{STORIES_CONTENT.title}</SectionHeading>
 
         <div className="stories-grid mt-16 md:mt-[88px]">
           {STORIES_CONTENT.cards.map((story) => (

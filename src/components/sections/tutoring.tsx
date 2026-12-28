@@ -82,7 +82,7 @@ export function Tutoring() {
   return (
     <section id="tutoring" className="scroll-mt-[120px] bg-[#fffdf6] px-4 sm:px-8 md:px-12 lg:px-20">
       <div className="mx-auto w-full max-w-[1280px]">
-        <SectionHeading underlineWidth={248}>{TUTORING_CONTENT.title}</SectionHeading>
+        <SectionHeading underline="Strategic Preparation.">{TUTORING_CONTENT.title}</SectionHeading>
         <p className="mt-6 max-w-[1207px] font-satoshi text-[16px] font-medium leading-[1.35] text-[#2a2a2a] md:mt-10 md:text-[20px]">
           {TUTORING_CONTENT.intro}
         </p>

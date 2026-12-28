@@ -59,9 +59,9 @@ export function Locations() {
         <div className="locations-body">
           <div className="locations-map">
             <iframe
+              key={city.id}
               title={`Map of the Rostrum Education office in ${city.label}`}
               src={mapSrc}
-              loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>

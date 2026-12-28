@@ -58,7 +58,7 @@ export function Experts() {
   return (
     <section id="experts" className="experts-section scroll-mt-[120px] bg-[#fffcf7] px-4 sm:px-8 md:px-12 lg:px-20">
       <div className="mx-auto w-full max-w-[1280px]">
-        <SectionHeading underlineWidth={288} className="pb-1">
+        <SectionHeading className="pb-1">
           {EXPERTS_CONTENT.title}
         </SectionHeading>
         <p className="mt-3 font-satoshi text-[16px] font-normal leading-normal text-[#13224e] md:text-[19px]">

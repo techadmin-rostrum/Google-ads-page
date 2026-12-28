@@ -70,6 +70,7 @@ export const PILLARS_CONTENT = {
       title: "Direction Before Decisions",
       icon: `${ASSET_PREFIX}/images/pillars/icon-1.svg`,
       iconIncludesTile: false,
+      iconClass: "-scale-x-100",
       backTitle: "Build the right academic foundation.",
       points: [
         "Academic planning and subject selection",
@@ -84,6 +85,7 @@ export const PILLARS_CONTENT = {
       title: "Purpose Over Checklists",
       icon: `${ASSET_PREFIX}/images/pillars/icon-2.svg`,
       iconIncludesTile: true,
+      iconClass: "-scale-y-100",
       backTitle: "Build experiences around genuine interests.",
       points: [
         "Build experiences around genuine interests.",
@@ -99,6 +101,7 @@ export const PILLARS_CONTENT = {
       title: "Depth That Sets You Apart",
       icon: `${ASSET_PREFIX}/images/pillars/icon-3.svg`,
       iconIncludesTile: true,
+      iconClass: "-scale-y-100",
       backTitle: "Go beyond classroom learning.",
       points: [
         "Personalised academic tutoring",
@@ -113,6 +116,7 @@ export const PILLARS_CONTENT = {
       title: "A Story That Connects",
       icon: `${ASSET_PREFIX}/images/pillars/icon-4.svg`,
       iconIncludesTile: true,
+      iconClass: "-scale-y-100",
       backTitle: "Bring every part of the journey together.",
       points: [
         "Personalised counselling and application strategy",
