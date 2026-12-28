@@ -54,7 +54,9 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
 
   return {
-    base: env.VITE_BASE_PATH || "/",
+    // Vercel serves the app from the domain root. ReactPress serves it from the
+    // nested WordPress build path in .env.production.
+    base: process.env.VERCEL ? "/" : env.VITE_BASE_PATH || "/",
     plugins: [react(), tailwindcss(), reactPressManifest()],
     resolve: {
       alias: {
